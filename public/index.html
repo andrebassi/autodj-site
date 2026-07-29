@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AutoDJ — suas músicas tocando sozinhas, com mixagem de DJ</title>
+<meta name="description" content="Tocador que mixa como DJ e anda sozinho, no navegador. Arquivos seus, Spotify e YouTube na mesma fila, com crossfade real, BPM e versão sem voz por IA. Código aberto, MIT.">
+<link rel="canonical" href="https://autodj-site.andrebassi.com.br/">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="AutoDJ — suas músicas tocando sozinhas, com mixagem de DJ">
+<meta property="og:description" content="Crossfade real, BPM e versão sem voz por IA. Arquivos seus, Spotify e YouTube na mesma fila — no navegador. Código aberto (MIT).">
+<meta property="og:image" content="https://autodj-site.andrebassi.com.br/media/hero-poster.jpg">
+<meta property="og:url" content="https://autodj-site.andrebassi.com.br/">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+
+<!-- Three.js + addons por importmap: sem build step, e o mesmo specifier ("three")
+     usado dentro dos addons resolve certo. Sem o mapa de "three/addons/", os
+     imports internos do EffectComposer quebram em silêncio. -->
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
+  }
+}
+</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎧</text></svg>">
+</head>
+<body>
+
+<header class="hero">
+  <!-- cena Three.js; sem WebGL o gradiente do CSS assume e nada quebra -->
+  <div id="cena" aria-hidden="true"></div>
+
+  <div class="hero-conteudo wrap">
+    <div class="marca"><i>▲</i><b>AutoDJ</b></div>
+    <p class="tagline">Suas músicas tocando sozinhas, com mixagem de DJ.</p>
+    <p class="sub">
+      Um tocador que faz a fila andar sem ninguém olhando e mixa a virada entre uma
+      faixa e outra como um DJ faria. Toca <strong>arquivos seus</strong>,
+      <strong>Spotify</strong> e <strong>YouTube</strong> na mesma fila — tudo dentro
+      do navegador.
+    </p>
+    <p class="sub sub-2">
+      Escrito inteiro com <strong>Claude Code</strong> em <strong>5 dias</strong>:
+      46 mil linhas de Go, <strong>24 mil delas de teste</strong>, e 10 mil linhas de
+      documentação. Aponte seu agente para o
+      <a href="llms.txt"><code>llms.txt</code></a> e ele clona, sobe e roda —
+      sem você explicar nada.
+    </p>
+    <div class="acoes">
+      <a class="btn btn-1" href="https://autodj.andrebassi.com.br" target="_blank" rel="noopener">▶ Abrir o AutoDJ</a>
+      <a class="btn btn-2" href="https://github.com/andrebassi/autodj" target="_blank" rel="noopener">Código no GitHub</a>
+    </div>
+    <a class="rolar" href="#emmovimento" aria-label="Ver em movimento"><span></span></a>
+
+  </div>
+</header>
+
+<main>
+<section class="wrap" id="emmovimento">
+  <h2>Em movimento</h2>
+  <p class="secao-lead">
+    O que acontece na virada: as duas faixas se sobrepõem, uma cede lugar à outra —
+    e ninguém precisa estar na frente do computador.
+  </p>
+  <div class="video-caixa">
+    <video src="media/hero.mp4" poster="media/hero-poster.jpg"
+           autoplay muted loop playsinline preload="metadata"
+           aria-label="Animação: duas faixas se sobrepondo numa mixagem"></video>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2>Por que existe</h2>
+  <p class="secao-lead">
+    Tocador comum toca uma faixa e depois a outra, com um corte no meio. Software de
+    DJ mixa de verdade, mas exige alguém na frente dele. O AutoDJ fica no meio:
+    <strong>mixa como DJ e não precisa de ninguém olhando</strong> — e faz isso no
+    navegador, sem instalar nada.
+  </p>
+
+  <div class="grade">
+    <div class="card verde"><h3><span class="ico">🎚️</span> Mixagem de verdade</h3>
+      <p>Na virada, as duas músicas soam <strong>juntas</strong> pelo tempo que você escolher (3, 5 ou 7 s). Crossfade, não corte seco.</p></div>
+    <div class="card azul"><h3><span class="ico">🎤</span> SEM-VOZ por IA</h3>
+      <p>Prepara a versão sem vocal com Demucs e toca ela no lugar da original — na sua CPU de graça, ou numa GPU alugada por ~US$ 0,001 a faixa.</p></div>
+    <div class="card"><h3><span class="ico">🔀</span> Três fontes, uma fila</h3>
+      <p>Arquivos locais, Spotify e YouTube na mesma programação. O deck troca de motor sozinho, sem você escolher nada.</p></div>
+    <div class="card"><h3><span class="ico">🤖</span> Piloto automático</h3>
+      <p>Mantém a fila cheia e o som rolando. Desligue quando quiser assumir o controle.</p></div>
+    <div class="card"><h3><span class="ico">📉</span> Sobrevive à queda</h3>
+      <p>As próximas faixas ficam guardadas no seu computador. Sem internet, o som continua tocando.</p></div>
+    <div class="card"><h3><span class="ico">🎛️</span> Sabe onde cortar</h3>
+      <p>Uma passada de <code>ffmpeg</code> mede silêncio, volume (LUFS) e onde a voz entra — o deck usa isso para aparar e nivelar.</p></div>
+  </div>
+</section>
+
+
+<section class="wrap" id="semvoz">
+  <h2>Como a voz sai da música</h2>
+  <p class="secao-lead">
+    O AutoDJ aluga uma GPU por segundo, manda o áudio, recebe a versão sem vocal e
+    <strong>derruba a placa</strong>. Uma faixa de 3 minutos leva ~10 s e custa cerca de
+    <strong>US$ 0,001</strong>.
+  </p>
+
+  <div class="fluxo" role="img" aria-label="Fluxo: o AutoDJ envia a faixa a uma GPU alugada, o modelo separa em quatro trilhas, e a soma de bateria, baixo e outros volta como instrumental">
+    <div class="fx-passo" style="--i:0">
+      <div class="fx-ico">🎵</div>
+      <b>Sua faixa</b>
+      <span>arquivo local, no seu disco</span>
+    </div>
+
+    <div class="fx-liga"><i></i></div>
+
+    <div class="fx-passo" style="--i:1">
+      <div class="fx-ico">☁️</div>
+      <b>Pod GPU sobe</b>
+      <span>RunPod · ~3 min pagos, <em>uma vez por lote</em></span>
+    </div>
+
+    <div class="fx-liga"><i></i></div>
+
+    <div class="fx-passo fx-larga" style="--i:2">
+      <div class="fx-ico">🧠</div>
+      <b>Demucs separa</b>
+      <span>modelo <strong>já treinado</strong> — aqui é inferência, não treinamento</span>
+      <div class="stems">
+        <div class="stem s-voz"><i></i><b>voz</b></div>
+        <div class="stem s-bat"><i></i><b>bateria</b></div>
+        <div class="stem s-bax"><i></i><b>baixo</b></div>
+        <div class="stem s-out"><i></i><b>outros</b></div>
+      </div>
+    </div>
+
+    <div class="fx-liga"><i></i></div>
+
+    <div class="fx-passo" style="--i:3">
+      <div class="fx-ico">➕</div>
+      <b>Soma 3 trilhas</b>
+      <span>bateria + baixo + outros = instrumental</span>
+    </div>
+
+    <div class="fx-liga"><i></i></div>
+
+    <div class="fx-passo" style="--i:4">
+      <div class="fx-ico">🎼</div>
+      <b>SEM-VOZ pronta</b>
+      <span>o botão liga sozinho quando o arquivo chega</span>
+    </div>
+  </div>
+
+  <div class="grade" style="margin-top:30px">
+    <div class="card azul"><h3><span class="ico">➖</span> Soma, não subtração</h3>
+      <p>O instrumental é a <strong>soma</strong> de bateria, baixo e outros. Subtrair o
+      vocal do original seria mais óbvio e está errado: devolveria, com fase invertida, o
+      resíduo que o modelo <em>não</em> separou — e o defeito vira artefato audível.</p></div>
+
+    <div class="card verde"><h3><span class="ico">⏱️</span> O pod é serviço, não tarefa</h3>
+      <p>Ele sobe uma vez, carrega o modelo e atende várias faixas. Num pod por música,
+      cada uma pagaria os ~3 min de instalação — mais caro que a separação em si.</p></div>
+
+    <div class="card"><h3><span class="ico">🛑</span> Quem liga é quem desliga</h3>
+      <p>A auto-terminação da nuvem não é confiável: em teste, o pod terminou o trabalho e
+      foi <strong>reiniciado</strong>, refazendo tudo. Então o AutoDJ vigia, insiste e só
+      sossega quando a API confirma que a placa sumiu.</p></div>
+
+    <div class="card"><h3><span class="ico">🔒</span> Só o seu AutoDJ entra</h3>
+      <p>A porta do pod é pública na internet. Cada placa sobe com um <strong>token
+      aleatório de 32 bytes</strong>; sem ele, a resposta é 401 — senão qualquer um usaria
+      a GPU que você paga.</p></div>
+  </div>
+
+  <h3 class="sub-h3">Onde o modelo fica</h3>
+  <p class="secao-lead">
+    O modelo é o <strong>htdemucs</strong> (Demucs v4, 4 trilhas). Onde ele mora depende
+    de onde a separação roda — e os dois caminhos não se misturam.
+  </p>
+  <table class="tab-modelo">
+    <tr><th></th><th>Na sua máquina</th><th>Na GPU alugada</th></tr>
+    <tr>
+      <th>Binário</th>
+      <td><code>~/.autodj/bin/demucs</code> — o <code>demucs.cpp</code> compilado</td>
+      <td><code>pip install demucs</code> dentro do pod (PyTorch oficial)</td>
+    </tr>
+    <tr>
+      <th>Pesos</th>
+      <td><code>~/.autodj/models/htdemucs.bin</code> · ~80 MB</td>
+      <td>baixados pelo próprio Demucs no primeiro uso</td>
+    </tr>
+    <tr>
+      <th>Origem</th>
+      <td><a href="https://huggingface.co/datasets/Retrobear/demucs.cpp" target="_blank" rel="noopener">Retrobear/demucs.cpp</a> no Hugging Face</td>
+      <td>Hugging Face, via a biblioteca <code>demucs</code></td>
+    </tr>
+    <tr>
+      <th>Persistência</th>
+      <td>fica no disco; baixa uma vez</td>
+      <td><strong>efêmero</strong> — morre junto com o pod</td>
+    </tr>
+  </table>
+  <p class="secao-lead" style="margin-top:16px">
+    ⚠️ <strong>Na nuvem o modelo nunca toca o seu disco</strong>, e é baixado de novo a
+    cada pod. Isso é parte dos ~3 minutos de subida — e a razão de o pod ser serviço e
+    não tarefa: pagar esse download <em>uma vez por lote</em>, não uma vez por música.
+  </p>
+
+  <p class="aviso" style="margin-top:22px">
+    Prefere não gastar? <strong>Rode na sua máquina.</strong>
+    <code>scripts/build-demucs.sh</code> compila o <code>demucs.cpp</code> e baixa os pesos
+    (80 MB). Fica de graça, ao custo de ~6 min por música em vez de ~10 s.
+  </p>
+</section>
+
+<section class="wrap" id="vibecoding">
+  <h2>Feito na era do vibe coding</h2>
+  <p class="secao-lead">
+    O AutoDJ inteiro — servidor, interface, testes e documentação — foi escrito com
+    <strong>Claude Code</strong>, o agente de linha de comando da Anthropic, entre
+    <strong>24 e 28 de julho de 2026</strong>. Cinco dias.
+  </p>
+
+  <div class="numeros">
+    <div><b>5</b><span>dias, do zero ao ar</span></div>
+    <div><b>153</b><span>commits · 34 versões</span></div>
+    <div><b>46k</b><span>linhas de Go</span></div>
+    <div><b>24k</b><span>dessas, de teste automatizado</span></div>
+    <div><b>10k</b><span>linhas de documentação</span></div>
+    <div><b>100%</b><span>do domínio coberto por testes</span></div>
+  </div>
+
+  <p class="secao-lead" style="margin-top:34px">
+    Só que velocidade não é a parte interessante. Vibe coding costuma render código
+    que parece pronto e desmonta na primeira semana. O que impediu isso aqui foram
+    quatro disciplinas, todas escritas <em>dentro</em> do repositório — o agente lê
+    antes de encostar em qualquer coisa:
+  </p>
+
+  <div class="grade">
+    <div class="card azul"><h3><span class="ico">📖</span> Um manual, não um prompt</h3>
+      <p><code>CLAUDE.md</code> tem <strong>2.085 linhas</strong> de decisões, invariantes e
+      o <em>porquê</em> de cada uma. Não é "seja um bom engenheiro": é "o iframe do YouTube
+      nunca pode ser reparentado, e aqui está o que acontece se for".</p></div>
+
+    <div class="card verde"><h3><span class="ico">🚧</span> Portões que barram o build</h3>
+      <p>O domínio precisa de <strong>100% de cobertura por testes</strong> ou o CI reprova — e adapters/app, no mínimo 90%. Versão nova sem
+      entrada no changelog e o build aborta. Regra que só existe no texto vira sugestão;
+      no portão, vira fato.</p></div>
+
+    <div class="card"><h3><span class="ico">🔎</span> Bugs indexados por sintoma</h3>
+      <p><code>docs/known-issues.md</code> guarda <strong>37 defeitos</strong> com causa-raiz
+      provada, organizados por <em>como o problema aparece</em> — "some do deck", "trava em
+      00:00". É o arquivo que evita descobrir a mesma coisa duas vezes.</p></div>
+
+    <div class="card"><h3><span class="ico">📏</span> Medir em vez de achar</h3>
+      <p>Um recurso inteiro foi <strong>aposentado por medição</strong>: o corte de centro
+      tirava <strong>2 dB</strong> de voz numa música real, contra <strong>32 dB</strong> do
+      modelo de IA. Dois decibéis não é "tirar a voz" — é não fazer nada audível.</p></div>
+  </div>
+
+  <div class="aviso" style="margin-top:22px">
+    <strong>Quer inspecionar você mesmo?</strong> Todo o histórico dessas decisões está
+    aberto: <a href="https://raw.githubusercontent.com/andrebassi/autodj/main/CLAUDE.md" target="_blank" rel="noopener">CLAUDE.md</a>,
+    <a href="https://raw.githubusercontent.com/andrebassi/autodj/main/docs/known-issues.md" target="_blank" rel="noopener">known-issues.md</a> e
+    <a href="https://raw.githubusercontent.com/andrebassi/autodj/main/docs/pendencias.md" target="_blank" rel="noopener">pendencias.md</a> —
+    este último lista o que <em>não</em> está pronto, e por quê.
+  </div>
+</section>
+
+<section class="wrap">
+  <h2>Como se parece</h2>
+  <p class="secao-lead">Capturas do app rodando, não maquete.</p>
+  <div class="telas">
+    <figure>
+      <img src="media/player.jpg" alt="Player do AutoDJ com dois decks, fila e transporte" loading="lazy" width="1512" height="772">
+      <figcaption>Dois decks em ping-pong: enquanto A toca, B já carregou. A virada não espera rede.</figcaption>
+    </figure>
+    <figure>
+      <img src="media/biblioteca.jpg" alt="Biblioteca com BPM e selo SEM-VOZ por faixa" loading="lazy" width="1512" height="772">
+      <figcaption>Biblioteca com BPM medido e o selo SEM-VOZ nas faixas já preparadas.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2>O que roda por baixo</h2>
+  <p class="secao-lead">
+    O servidor <strong>não toca áudio</strong>: ele mantém a agenda e decide a próxima
+    faixa. Quem produz som é a sua aba.
+  </p>
+  <table>
+    <tr><th>Camada</th><th>Tecnologia</th><th>Por quê</th></tr>
+    <tr><td>Interface</td><td>Next.js 15 + React 19</td><td>O playout mora aqui; export estático, sem Node em produção</td></tr>
+    <tr><td>Áudio</td><td>Web Audio + <code>&lt;audio&gt;</code> + SDKs</td><td>O navegador já resolve decode, buffer e seek</td></tr>
+    <tr><td>Servidor</td><td>Go 1.26, arquitetura hexagonal</td><td>Um binário, sem runtime — e o domínio isolado deixou trocar CPU por GPU sem tocar em nada</td></tr>
+    <tr><td>Dados</td><td>SQLite (Go puro)</td><td>Sem daemon; um arquivo por estação</td></tr>
+    <tr><td>Análise</td><td>ffmpeg · ffprobe · aubio</td><td>Ferramentas maduras, uma passada só por faixa</td></tr>
+    <tr><td>Separação</td><td>Demucs v4</td><td>Local ou GPU alugada — dois adapters, uma porta</td></tr>
+  </table>
+</section>
+
+<section class="wrap">
+  <h2>Rodar em 3 comandos</h2>
+  <pre><code>git clone https://github.com/andrebassi/autodj.git &amp;&amp; cd autodj
+nix develop          # go, node, ffmpeg, aubio — tudo de uma vez
+task serve           # abre em http://localhost:8099</code></pre>
+  <p class="secao-lead" style="margin-top:26px">
+    <strong>Usando um agente?</strong> Aponte para
+    <a href="llms.txt"><code>autodj-site.andrebassi.com.br/llms.txt</code></a>. Ele traz o
+    mapa do repositório, os comandos exatos e — o que economiza a tarde — as armadilhas:
+    abrir em <code>localhost</code> e nunca em <code>127.0.0.1</code> (senão o YouTube
+    recusa o embed), <code>GOWORK=off</code> obrigatório, e quais binários precisam
+    existir para a análise não falhar em silêncio.
+  </p>
+
+  <p class="aviso">
+    <strong>Você traz suas credenciais.</strong> Nada de chave embutida: Spotify e
+    YouTube só ligam com id/segredo seus, e a separação na nuvem gasta da sua conta.
+    Rodar sem credencial nenhuma funciona — só com as suas músicas locais.
+  </p>
+</section>
+</main>
+
+<footer class="wrap">
+  <p>
+    <a href="https://github.com/andrebassi/autodj" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://autodj.andrebassi.com.br" target="_blank" rel="noopener">Instância pública</a>
+    <a href="https://andrebassi.com.br" target="_blank" rel="noopener">andrebassi.com.br</a>
+  </p>
+  <p>Código aberto sob licença MIT. Feito por André Bassi.</p>
+  <p class="creditos">
+    <strong>Esta página</strong> foi construída com
+    <a href="https://www.remotion.dev" target="_blank" rel="noopener">Remotion</a>
+    (o vídeo é uma composição React renderizada em MP4),
+    <a href="https://threejs.org" target="_blank" rel="noopener">Three.js</a>
+    (a cena do topo, com <code>UnrealBloomPass</code> no pós-processamento),
+    HTML e CSS escritos à mão — <em>sem framework, sem build step</em> — e
+    <a href="https://claude.com/product/claude-code" target="_blank" rel="noopener">Claude Code</a>,
+    o mesmo agente que escreveu o AutoDJ.
+    Hospedada no <a href="https://pages.cloudflare.com" target="_blank" rel="noopener">Cloudflare Pages</a>.
+  </p>
+</footer>
+
+<script type="module" src="js/scene.js"></script>
+</body>
+</html>

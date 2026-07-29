@@ -1,0 +1,10 @@
+# dependências: 302 MB que o pnpm refaz sozinho
+node_modules/
+
+# estado local do wrangler (Cloudflare)
+.wrangler/
+
+# saída de render do Remotion fora do que é publicado
+out/
+*.log
+.DS_Store

@@ -1,0 +1,18 @@
+{
+  "name": "autodj-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Landing page do AutoDJ — vídeo do herói em Remotion, cena viva em Three.js",
+  "scripts": {
+    "video": "remotion render remotion/index.ts hero public/media/hero.mp4 --codec=h264",
+    "video:webm": "remotion render remotion/index.ts hero public/media/hero.webm --codec=vp8",
+    "studio": "remotion studio remotion/index.ts",
+    "dev": "python3 -m http.server 8090 --directory public"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.290",
+    "react": "19.0.0",
+    "react-dom": "19.0.0",
+    "remotion": "4.0.290"
+  }
+}
